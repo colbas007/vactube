@@ -1,0 +1,10 @@
+# Междуэлектродные ёмкости одной секции, пФ. Включают внутренние выводы лампы, не включают панель.
+# Разброс между производителями - используйте диапазон, а не одно число.
+grid_cathode:  { min: 1.5, max: 1.7 }
+grid_anode:    { min: 1.5, max: 1.9 }
+anode_cathode: { min: 0.30, max: 0.46 }
+sources:
+  - Svetlana 12AX7: Cin 1.6, Cout 0.46 (max), Cga 1.7
+  - Tesla/JJ ECC83 (audiophonics.fr PDF): Cgk 1.6, Ca 0.33, Cga 1.7
+  - TAD RT-12AX7 (wagneronline.com.au): Cgp 1.5 max, Cgk 1.7, Cpk 0.3 (tubeampdoctor.com 2024: Cgp 1.9 max)
+  - vacuumtubes.io ECC83 (данные по ČSN): Cg1 1.5, Ca 0.45, Cag 1.7, Cg/f < 0.15

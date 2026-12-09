@@ -1,0 +1,22 @@
+tube: EL34
+kind: oцифровка plate characteristics из Philips 1958 datasheet
+source:
+  repository: holla2040/valvestudio
+  repository_url: https://github.com/holla2040/valvestudio
+  repository_license: MIT
+  copyright: "Copyright (c) 2016 Craig Hollabaugh"
+  license_notice: ../../THIRD_PARTY_LICENSES.md
+  pdf_250V: https://raw.githubusercontent.com/holla2040/valvestudio/master/experiments/02-modeling/pentode/data/el34-philips-1958.pdf
+  csv_250V: https://raw.githubusercontent.com/holla2040/valvestudio/master/experiments/02-modeling/pentode/data/el34-philips-1958-250V.csv
+  csv_360V: https://raw.githubusercontent.com/holla2040/valvestudio/master/experiments/02-modeling/pentode/data/el34-philips-1958-360V.csv
+format: vg1_V,vg2_V,va_V,ia_A
+mapping:
+  vg1_V: Curve1=0, шаг -4 В для Curve2..Curve9
+  vg2_V: 250 В и 360 В
+  va_V: plate voltage из исходной оцифровки
+  ia_A: anode current из исходной оцифровки
+status: даташитная оцифровка, не измерение конкретной лампы
+caveats:
+  - Нет независимого вскрытия геометрии и параметров конкретной лампы.
+  - Репозиторий содержит производные данные и исходные PDF/PNG, поэтому provenance прослеживается.
+  - Наличие данных не реализует автоматическую валидацию pentode-модуля vactube.

@@ -1,0 +1,8 @@
+{
+  "cmake.useCMakePresets": "always",
+  "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+  "python.testing.pytestEnabled": true,
+  "python.testing.pytestArgs": ["tests/python"],
+  "yaml.schemas": { "configs/schema/tube.schema.json": "configs/tubes/*.yaml" },
+  "files.exclude": { "**/__pycache__": true, "**/*.egg-info": true }
+}

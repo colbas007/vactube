@@ -1,0 +1,33 @@
+cmake_minimum_required(VERSION 3.18)
+project(vactube VERSION 1.0.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+
+option(VACTUBE_BUILD_TESTS  "Build C++ tests" ON)
+option(VACTUBE_BUILD_PYTHON "Build Python bindings (nanobind)" OFF)
+
+file(GLOB_RECURSE VACTUBE_SOURCES CONFIGURE_DEPENDS src/*.cpp)
+add_library(vactube STATIC ${VACTUBE_SOURCES})
+target_include_directories(vactube PUBLIC include)
+if(MSVC)
+  target_compile_options(vactube PRIVATE /W4)
+else()
+  target_compile_options(vactube PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
+if(VACTUBE_BUILD_TESTS)
+  enable_testing()
+  add_executable(test_core tests/cpp/test_core.cpp)
+  target_link_libraries(test_core PRIVATE vactube)
+  add_test(NAME core COMMAND test_core)
+endif()
+
+if(VACTUBE_BUILD_PYTHON)
+  find_package(Python 3.9 COMPONENTS Interpreter Development.Module REQUIRED)
+  find_package(nanobind CONFIG REQUIRED)
+  nanobind_add_module(_core bindings/python/module.cpp)
+  target_link_libraries(_core PRIVATE vactube)
+  install(TARGETS _core LIBRARY DESTINATION vactube)
+endif()

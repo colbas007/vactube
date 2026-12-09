@@ -1,0 +1,32 @@
+# ВНИМАНИЕ: размеры ниже - ПЛЕЙСХОЛДЕР (порядок величин). Для реальной лампы взять
+# из чертежей/измерений и записать источник в docs/theory.
+name: 12AX7_placeholder
+cathode_temperature_K: 1050
+
+geometry:
+  type: planar
+  cathode_area_m2: 1.0e-4
+  d_cathode_grid_m: 3.0e-4
+  d_grid_anode_m: 1.5e-3
+  grid:
+    pitch_m: 2.0e-4
+    wire_radius_m: 2.0e-5
+
+electrodes:
+  - { name: K, role: cathode, material: oxide_cathode }
+  - { name: G, role: grid,    material: nickel_grid }
+  - { name: A, role: anode,   material: nickel_anode }
+
+# порядок выполнения важен: электростатика -> Шоттки -> начальные скорости ->
+# эмиссия -> пространственный заряд -> остальное
+modules:
+  - electrostatics_l0
+  - schottky
+  - initial_velocity
+  - thermionic_emission
+  - space_charge_l0
+
+# необязательные переопределения физических величин пользователем
+params: {}
+#  mu: 100
+#  perveance: 2.6e-3

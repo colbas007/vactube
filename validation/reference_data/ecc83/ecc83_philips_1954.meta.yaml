@@ -1,0 +1,19 @@
+tube: ECC83 / 12AX7
+kind: oцифровка plate characteristics из Philips 1954 datasheet
+source:
+  repository: holla2040/valvestudio
+  repository_url: https://github.com/holla2040/valvestudio
+  repository_license: MIT
+  copyright: "Copyright (c) 2016 Craig Hollabaugh"
+  license_notice: ../THIRD_PARTY_LICENSES.md
+  pdf: https://raw.githubusercontent.com/holla2040/valvestudio/master/experiments/02-modeling/triode/data/ecc83-philips-1954.pdf
+  csv: https://raw.githubusercontent.com/holla2040/valvestudio/master/experiments/02-modeling/triode/data/ecc83-philips-1954.csv
+format: vg_V,va_V,ia_A
+mapping:
+  vg_V: Curve1=0 В, шаг -0.5 В для Curve2..Curve9
+  va_V: plate/anode voltage
+  ia_A: anode current
+status: даташитная оцифровка, не измерение конкретного экземпляра
+caveats:
+  - Кривые не независимы от уже имеющихся GE-кривых.
+  - Нет прямого измерения геометрии конкретной лампы.

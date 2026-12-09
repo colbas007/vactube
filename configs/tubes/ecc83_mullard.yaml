@@ -1,0 +1,36 @@
+# ECC83 / 12AX7, оригинальный Mullard (длинный анод), одна секция.
+# Метки: MEASURED = измерено при вскрытии (источник указан), DATASHEET = из даташита,
+#        ESTIMATE = оценка (НЕ измерение), UNKNOWN = данных нет, параметр для подгонки.
+# Подробности и источники: docs/validation_data_ecc83.md
+name: ECC83_Mullard_long_plate
+cathode_temperature_K: 1050     # UNKNOWN: типичный порядок для оксидных катодов, подгонять (1000-1250 К)
+
+geometry:
+  type: planar                  # реальная конструкция цилиндрическая/овальная, это ЭКВИВАЛЕНТНАЯ планарная модель
+  cathode_area_m2: 2.42e-5      # MEASURED: pi * D(0.810 мм) * L(9.525 мм); D - Effectrode/Lachesky, L (слой оксида 0.375") - Eurotubes
+  d_cathode_grid_m: 2.36346e-4  # DATASHEET_FIT: подгонка к GE ET-T509B plate/transfer curves; не измерение геометрии
+  d_grid_anode_m: 2.21554e-3    # DATASHEET_FIT: подгонка к GE ET-T509B plate/transfer curves; не измерение геометрии
+  grid:
+    pitch_m: 1.954e-4           # MEASURED: ~130 витков/дюйм (Eurotubes, Mullard)
+    wire_radius_m: 1.5e-5       # MEASURED, но источники расходятся: диаметр 25-30 мкм (Eurotubes) vs 38 мкм (Lachesky); взят 30 мкм
+
+electrodes:
+  - { name: K, role: cathode, material: oxide_cathode_ba_sr }
+  - { name: G, role: grid,    material: nickel_grid }
+  - { name: A, role: anode,   material: nickel_anode }
+
+modules:
+  - electrostatics_l0
+  - schottky
+  - initial_velocity
+  - thermionic_emission
+  - space_charge_l0
+  - grid_interception
+  - capacitance
+
+params:
+  contact_potential_V: 0.605176  # DATASHEET_FIT: подгонка к GE ET-T509B; не независимое измерение
+#  mu: 100                        # DATASHEET: mu = 100 (номинал; у разных производителей 92-100)
+#  # Междуэлектродные ёмкости из даташита RCA 12AX7-A (измеренные, без внешнего экрана):
+#  #   C_gk = 1.6 пФ, C_ga = 1.7 пФ, C_ak = 0.46 пФ (источник: tubemaze.biz, RCA datasheet Oct 1960)
+#  # capacitance модуль вычисляет их из геометрии (плоская модель), для сверки с даташитом

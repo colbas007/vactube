@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "vactube tube config",
+  "type": "object",
+  "required": ["name", "geometry", "electrodes", "modules"],
+  "properties": {
+    "name": {"type": "string"},
+    "cathode_temperature_K": {"type": "number", "exclusiveMinimum": 0},
+    "geometry": {
+      "type": "object",
+      "required": ["cathode_area_m2"],
+      "anyOf": [
+        {"required": ["d_cathode_grid_m", "d_grid_anode_m"]},
+        {"required": ["planes"]}
+      ],
+      "properties": {
+        "type": {"enum": ["planar", "cylindrical"]},
+        "cathode_area_m2": {"type": "number"},
+        "d_cathode_grid_m": {"type": "number"},
+        "d_grid_anode_m": {"type": "number"},
+        "grid": {"type": "object", "properties": {"pitch_m": {"type": "number"}, "wire_radius_m": {"type": "number"}}},
+        "planes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["electrode", "x_m"],
+            "properties": {
+              "electrode": {"type": "string"},
+              "x_m": {"type": "number", "exclusiveMinimum": 0},
+              "grid": {
+                "type": "object",
+                "properties": {
+                  "pitch_m": {"type": "number", "exclusiveMinimum": 0},
+                  "wire_radius_m": {"type": "number", "exclusiveMinimum": 0}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "electrodes": {"type": "array", "items": {"type": "object", "required": ["name", "role"],
+      "properties": {"name": {"type": "string"}, "role": {"enum": ["cathode","heater","grid","screen","suppressor","anode"]}, "material": {}}}},
+    "modules": {"type": "array", "items": {"type": "string"}},
+    "params": {"type": "object", "additionalProperties": {"type": "number"}}
+  }
+}

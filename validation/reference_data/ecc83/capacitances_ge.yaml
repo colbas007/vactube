@@ -1,0 +1,9 @@
+# Междуэлектродные ёмкости, пФ. GE ET-T509B, стр. 1, "Direct Interelectrode Capacitances" (прочитано со скана).
+source: GE ET-T509B, стр. 1
+grid_to_plate_each_section: { without_shield: 1.7, with_shield: 1.7 }
+input_each_section:         { without_shield: 1.6, with_shield: 1.8 }
+output_section_1:           { without_shield: 0.46, with_shield: 1.9 }
+output_section_2:           { without_shield: 0.34, with_shield: 1.9 }
+note: Ёмкости включают внутренние выводы лампы. Для модели используется вариант without_shield.
+heater: 12.6 В последовательно (0.15 А) или 6.3 В параллельно (0.3 А)
+ratings_each_section: { plate_voltage_V: 300, plate_dissipation_W: 1.0, positive_dc_grid_voltage_V: 0, negative_dc_grid_voltage_V: 50 }

@@ -1,0 +1,11 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "cmake build debug", "type": "shell",
+      "command": "cmake --preset debug && cmake --build --preset debug", "group": "build" },
+    { "label": "cmake test", "type": "shell",
+      "command": "cmake --preset debug && cmake --build --preset debug && ctest --preset debug", "group": "test" },
+    { "label": "pip install -e .", "type": "shell", "command": "pip install -e \".[dev]\"" },
+    { "label": "pytest", "type": "shell", "command": "pytest tests/python", "group": "test" }
+  ]
+}

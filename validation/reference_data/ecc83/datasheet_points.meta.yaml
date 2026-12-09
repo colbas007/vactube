@@ -1,0 +1,16 @@
+tube: 12AX7 / ECC83, одна секция
+kind: даташит, типичный режим класса A (НЕ измерение конкретного экземпляра)
+heater: 6.3 В (0.3 А, обе секции) или 12.6 В (0.15 А)
+source_id: GE_ET-T509B
+source_url: https://w140.com/tekwiki/images/5/5e/GE_12AX7_data_sheet.pdf
+cross_check: Sylvania 12AX7 (Va=250 В, Vg=-2 В, Ia=1.2 мА, rp=62.5 кОм, mu=100) - совпадает
+cross_check_public_opentube:
+  source_id: solomon2773/OpenTube/12ax7.json
+  source_url: https://github.com/solomon2773/OpenTube
+  datasheet_url: https://frank.pocnet.net/sheets/093/1/12AX7.pdf
+  static_point: {vg_V: -2.0, va_V: 250.0, ia_A: 0.0012, gm_S: 0.0016, mu: 100.0}
+  status: Apache-2.0 catalogue; verified=false, not an independent measurement
+internal_consistency: gm*rp = mu в обеих строках (1250e-6*80000=100; 1600e-6*62500=100)
+uncertainty: ДОПУСКИ min/max брать из даташита производителя. Разброс между лампами и производителями
+  заметный (в некоторых даташитах номинал mu = 92, минимум 78). Нулевую неопределённость не принимать.
+missing: полные семейства анодных характеристик Ia(Va, Vg) - только графики в даташите, оцифровать (WebPlotDigitizer)

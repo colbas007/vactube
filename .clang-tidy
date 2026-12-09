@@ -1,0 +1,6 @@
+# Настройка clang-tidy для проекта vactube.
+# Группы: bugprone, performance, readability-basic (см. AGENTS.md, этап A7).
+Checks: '-*,bugprone-*,performance-*,readability-basic-*'
+WarningsAsErrors: ''
+HeaderFilterRegex: ''
+FormatStyle: none

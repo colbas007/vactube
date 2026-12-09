@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: vactube
+message: "If you use vactube, please cite this repository."
+type: software
+authors:
+  - family-names: colbas007
+repository-code: "https://github.com/colbas007/vactube"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-09

@@ -1,0 +1,57 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  build-test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: C++ build and tests
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --config Release -j
+          ctest --test-dir build -C Release --output-on-failure
+      - name: Python build and tests
+        run: |
+          pip install -e ".[dev]"
+          pytest tests/python
+
+  # ASan+UBSan для C++ тестов на Linux (этап A7).
+  sanitizers-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: C++ build with ASan+UBSan and tests
+        run: |
+          cmake -S . -B build/san -DCMAKE_BUILD_TYPE=Debug \
+            -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer" \
+            -DCMAKE_C_FLAGS="-fsanitize=address,undefined" \
+            -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address,undefined"
+          cmake --build build/san -j
+          ctest --test-dir build/san --output-on-failure
+
+  # Покрытие кода (отчёт в CI, порог не навязывается; артефакт coverage.info).
+  coverage-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: C++ build with coverage and tests
+        run: |
+          cmake -S . -B build/cov -DCMAKE_BUILD_TYPE=Debug \
+            -DCMAKE_CXX_FLAGS="--coverage" -DCMAKE_EXE_LINKER_FLAGS="--coverage"
+          cmake --build build/cov -j
+          ctest --test-dir build/cov --output-on-failure
+      - name: Coverage report
+        run: |
+          if ! command -v lcov >/dev/null; then sudo apt-get update -y && sudo apt-get install -y lcov; fi
+          lcov --capture --directory build/cov --output-file coverage.info --no-external
+          lcov --remove coverage.info '/usr/*' '*/tests/*' --output-file coverage.info
+          lcov --list coverage.info
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage.info

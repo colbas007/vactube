@@ -1,0 +1,6 @@
+# ПЛЕЙСХОЛДЕР
+name: nickel_anode
+work_function_eV: 5.0
+secondary_yield_max: 1.3
+secondary_e_max_eV: 550
+thermal_conductivity: 90

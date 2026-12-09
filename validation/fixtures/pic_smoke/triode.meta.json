@@ -1,0 +1,4 @@
+{
+  "dataset_kind": "local_smoke_fixture",
+  "purpose": "CLI/parser smoke test only"
+}

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["scikit-build-core>=1.0", "nanobind>=2.0"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "vactube"
+version = "1.0.0"
+description = "Physics-based, configurable vacuum tube model library"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["pyyaml", "numpy"]
+license = { text = "MIT" }
+
+[project.optional-dependencies]
+plot = ["matplotlib"]
+dev  = ["pytest", "matplotlib", "scipy"]
+
+[tool.scikit-build]
+wheel.packages = ["python/vactube"]
+wheel.force-include = { "validation/fixtures/pic_smoke" = "vactube/pic_smoke" }
+cmake.define = { VACTUBE_BUILD_PYTHON = "ON", VACTUBE_BUILD_TESTS = "OFF" }
